@@ -317,6 +317,7 @@
     "getSupport": "دریافت پشتیبانی",
     "currentBalance": "موجودی فعلی",
     "activeUntil": "فعال تا",
+    "priceFrom": "از {{price}}",
     "noActiveSubscription": "اشتراک فعال ندارید",
     "devicesUsed": "دستگاه‌ها: {{used}} از {{total}}",
     "trafficUsed": "ترافیک: {{used}} از {{total}} گیگ",
@@ -1657,6 +1658,7 @@
       "dashboard": "آمار",
       "tickets": "تیکت‌ها",
       "settings": "تنظیمات",
+      "autopayNotice": "اعلان پرداخت خودکار",
       "graceAccess": "دسترسی مهلت‌دار",
       "apps": "برنامه‌ها",
       "wheel": "چرخ",
@@ -4165,6 +4167,18 @@
         "no": "−",
         "text": "متن"
       }
+    },
+    "autopayNotice": {
+      "title": "اعلان تمدید خودکار",
+      "subtitle": "پیام تلگرامی که هنگام کسر از موجودی برای تمدید خودکار به کاربر ارسال می‌شود",
+      "templateLabel": "قالب پیام",
+      "hint": "جای‌نگهدارها برای هر کاربر جایگزین می‌شوند. تگ HTML مجاز است.",
+      "placeholders": "جای‌نگهدارها: {days}, {amount}, {balance}, {tariff}, {topup_link}, {topup_url}",
+      "emptyHint": "قالب خالی — از ترجمه پیش‌فرض هر زبان استفاده می‌شود.",
+      "textPlaceholder": "✅ <b>پرداخت خودکار انجام شد</b>\n\nاشتراک شما {days} روز تمدید شد.\nکسر از موجودی: {amount}\n💰 موجودی فعلی: {balance}",
+      "save": "ذخیره",
+      "saved": "قالب ذخیره شد",
+      "saveError": "ذخیره قالب ممکن نشد"
     },
     "tariffs": {
       "title": "مدیریت تعرفه‌ها",

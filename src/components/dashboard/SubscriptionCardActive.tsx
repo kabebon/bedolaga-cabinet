@@ -11,6 +11,7 @@ import { useAnimatedNumber } from '../../hooks/useAnimatedNumber';
 import { useTheme } from '../../hooks/useTheme';
 import { useTrafficZone } from '../../hooks/useTrafficZone';
 import { formatTraffic } from '../../utils/formatTraffic';
+import { formatPrice } from '../../utils/format';
 import { getGlassColors } from '../../utils/glassTheme';
 import { CalendarIcon, RefreshIcon, SparklesIcon } from '@/components/icons';
 import type { Subscription } from '../../types';
@@ -38,7 +39,7 @@ export default function SubscriptionCardActive({
   trafficRefreshCooldown,
   connectedDevices,
 }: SubscriptionCardActiveProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { isDark } = useTheme();
   const g = getGlassColors(isDark);
 
@@ -191,6 +192,13 @@ export default function SubscriptionCardActive({
           <div className="mt-0.5 font-mono text-[10px] text-dark-400">
             {t('dashboard.validUntil', { date: formattedDate })}
           </div>
+          {subscription.tariff_min_price_kopeks ? (
+            <div className="mt-1 text-xs font-semibold text-accent-400">
+              {t('dashboard.priceFrom', {
+                price: formatPrice(subscription.tariff_min_price_kopeks, i18n.language),
+              })}
+            </div>
+          ) : null}
         </Link>
 
         {/* Days remaining */}

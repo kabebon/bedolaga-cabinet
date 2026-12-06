@@ -114,6 +114,8 @@ export interface Subscription extends TrafficAccountingSummary {
   // Tariff info
   tariff_id?: number;
   tariff_name?: string;
+  /** «От X ₽» — минимальная цена периода тарифа (копейки), если тариф назначен. */
+  tariff_min_price_kopeks?: number | null;
   traffic_reset_mode?: string;
   /** Старая подписка (куплена в классике, тарифа нет, оператор на тарифах): продления и автоплатежа нет, только переход на тариф. */
   requires_tariff_selection?: boolean;
@@ -131,6 +133,8 @@ export interface SubscriptionListItem extends TrafficAccountingSummary {
   status: string;
   tariff_id: number | null;
   tariff_name: string | null;
+  /** «От X ₽» — минимальная цена периода тарифа (копейки). */
+  tariff_min_price_kopeks?: number | null;
   traffic_limit_gb: number;
   traffic_used_gb: number;
   device_limit: number;

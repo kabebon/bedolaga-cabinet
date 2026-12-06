@@ -316,6 +316,12 @@ const sections: AdminSection[] = [
         permission: 'settings:read',
       },
       {
+        name: 'admin.nav.autopayNotice',
+        icon: 'bell',
+        to: '/admin/autopay-notice',
+        permission: 'settings:read',
+      },
+      {
         // Настройки grace-доступа существуют и на общей странице настроек — там это
         // двенадцать несвязанных строк. Тут они собраны вместе с проверкой конфигурации
         // и состоянием сессий, поэтому и пункт меню отдельный.

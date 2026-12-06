@@ -326,6 +326,7 @@
     "getSupport": "Get Support",
     "currentBalance": "Current Balance",
     "activeUntil": "Active until",
+    "priceFrom": "from {{price}}",
     "noActiveSubscription": "No active subscription",
     "devicesUsed": "Devices: {{used}} of {{total}}",
     "trafficUsed": "Traffic: {{used}} of {{total}} GB",
@@ -1672,6 +1673,7 @@
       "dashboard": "Dashboard",
       "tickets": "Tickets",
       "settings": "Settings",
+      "autopayNotice": "Autopay notice",
       "graceAccess": "Grace access",
       "apps": "Apps",
       "wheel": "Wheel",
@@ -5148,6 +5150,18 @@
         "no": "−",
         "text": "Text"
       }
+    },
+    "autopayNotice": {
+      "title": "Autopay renewal notice",
+      "subtitle": "The Telegram message users receive when the balance is charged for auto-renewal",
+      "templateLabel": "Message template",
+      "hint": "Placeholders are substituted for every user. HTML tags are allowed.",
+      "placeholders": "Placeholders: {days}, {amount}, {balance}, {tariff}, {topup_link}, {topup_url}",
+      "emptyHint": "Empty template — the default translation is used for each language.",
+      "textPlaceholder": "✅ <b>Autopay completed</b>\n\nSubscription renewed for {days} days.\nCharged: {amount}\nCurrent balance: {balance}",
+      "save": "Save",
+      "saved": "Template saved",
+      "saveError": "Could not save the template"
     },
     "tariffs": {
       "title": "Tariff Management",

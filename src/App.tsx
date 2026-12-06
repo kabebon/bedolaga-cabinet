@@ -97,6 +97,7 @@ const AdminApps = lazyWithRetry(() => import('./pages/AdminApps'));
 const AdminWheel = lazyWithRetry(() => import('./pages/AdminWheel'));
 const AdminTariffs = lazyWithRetry(() => import('./pages/AdminTariffs'));
 const AdminTariffComparison = lazyWithRetry(() => import('./pages/AdminTariffComparison'));
+const AdminAutopayNotice = lazyWithRetry(() => import('./pages/AdminAutopayNotice'));
 const AdminTariffCreate = lazyWithRetry(() => import('./pages/AdminTariffCreate'));
 const AdminServers = lazyWithRetry(() => import('./pages/AdminServers'));
 const AdminServerEdit = lazyWithRetry(() => import('./pages/AdminServerEdit'));
@@ -752,6 +753,16 @@ function App() {
             <PermissionRoute permission="tariffs:read">
               <LazyPage>
                 <AdminTariffComparison />
+              </LazyPage>
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="/admin/autopay-notice"
+          element={
+            <PermissionRoute permission="settings:read">
+              <LazyPage>
+                <AdminAutopayNotice />
               </LazyPage>
             </PermissionRoute>
           }

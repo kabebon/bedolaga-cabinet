@@ -306,6 +306,7 @@
     "getSupport": "获取支持",
     "currentBalance": "当前余额",
     "activeUntil": "有效期至",
+    "priceFrom": "从 {{price}}",
     "noActiveSubscription": "无有效订阅",
     "devicesUsed": "设备：{{used}} / {{total}}",
     "trafficUsed": "流量：{{used}} / {{total}} GB",
@@ -1615,6 +1616,7 @@
       "dashboard": "统计",
       "tickets": "工单",
       "settings": "设置",
+      "autopayNotice": "自动支付通知",
       "graceAccess": "宽限访问",
       "apps": "应用",
       "wheel": "转盘",
@@ -4191,6 +4193,18 @@
         "no": "−",
         "text": "文本"
       }
+    },
+    "autopayNotice": {
+      "title": "自动支付续订通知",
+      "subtitle": "自动续订扣款时用户收到的 Telegram 消息",
+      "templateLabel": "消息模板",
+      "hint": "占位符会为每个用户替换。允许使用 HTML 标签。",
+      "placeholders": "占位符：{days}, {amount}, {balance}, {tariff}, {topup_link}, {topup_url}",
+      "emptyHint": "模板为空时使用各语言的默认翻译。",
+      "textPlaceholder": "✅ <b>自动支付成功</b>\n\n订阅已自动延长 {days} 天。\n已从余额扣除：{amount}\n💰 当前余额：{balance}",
+      "save": "保存",
+      "saved": "模板已保存",
+      "saveError": "无法保存模板"
     },
     "tariffs": {
       "title": "套餐管理",
