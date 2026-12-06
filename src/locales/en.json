@@ -408,6 +408,7 @@
     "purchaseOutcomeUnknown": "No response was received. The operation may have completed. Restore your connection and refresh the subscription in your VPN client, then check your subscription and balance in the cabinet before trying again.",
     "title": "Subscription",
     "comparisonTitle": "Compare plans",
+    "comparisonCurrentBadge": "Your plan",
     "currentPlan": "Current Plan",
     "status": "Status",
     "active": "Active",

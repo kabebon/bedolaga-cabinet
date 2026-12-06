@@ -186,7 +186,13 @@ export default function SubscriptionPurchase() {
               <TariffComparisonTable
                 tariffIds={tariffs
                   .filter((tariff) => tariff.id !== subscription.tariff_id && !tariff.is_purchased)
-                  .map((tariff) => tariff.id)}
+                  .map((tariff) => tariff.id)
+                  .concat(
+                    subscription.tariff_id !== undefined && subscription.tariff_id !== null
+                      ? [subscription.tariff_id]
+                      : [],
+                  )}
+                currentTariffId={subscription.tariff_id ?? undefined}
               />
               {tariffs.some(
                 (tariff) => tariff.id !== subscription.tariff_id && !tariff.is_purchased,
