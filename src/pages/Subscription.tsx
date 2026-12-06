@@ -447,7 +447,14 @@ export default function Subscription() {
               ? subscription.tariff_name
               : t('subscription.title')}
           </h1>
-          {subscription?.tariff_min_price_kopeks ? (
+          {subscription?.renewal_price_kopeks ? (
+            <p className="mt-0.5 text-sm font-medium text-accent-400">
+              {t('dashboard.renewalPrice', {
+                price: formatPrice(subscription.renewal_price_kopeks, i18n.language),
+                days: subscription.renewal_period_days ?? 30,
+              })}
+            </p>
+          ) : subscription?.tariff_min_price_kopeks ? (
             <p className="mt-0.5 text-sm font-medium text-accent-400">
               {t('dashboard.priceFrom', {
                 price: formatPrice(subscription.tariff_min_price_kopeks, i18n.language),
@@ -518,7 +525,14 @@ export default function Subscription() {
                   <h2 className="text-lg font-bold tracking-tight text-dark-50">
                     {planTitle(subscription, t)}
                   </h2>
-                  {subscription.tariff_min_price_kopeks ? (
+                  {subscription.renewal_price_kopeks ? (
+                    <p className="mt-0.5 text-sm font-medium text-accent-400">
+                      {t('dashboard.renewalPrice', {
+                        price: formatPrice(subscription.renewal_price_kopeks, i18n.language),
+                        days: subscription.renewal_period_days ?? 30,
+                      })}
+                    </p>
+                  ) : subscription.tariff_min_price_kopeks ? (
                     <p className="mt-0.5 text-sm font-medium text-accent-400">
                       {t('dashboard.priceFrom', {
                         price: formatPrice(subscription.tariff_min_price_kopeks, i18n.language),

@@ -192,7 +192,14 @@ export default function SubscriptionCardActive({
           <div className="mt-0.5 font-mono text-[10px] text-dark-400">
             {t('dashboard.validUntil', { date: formattedDate })}
           </div>
-          {subscription.tariff_min_price_kopeks ? (
+          {subscription.renewal_price_kopeks ? (
+            <div className="mt-1 text-xs font-semibold text-accent-400">
+              {t('dashboard.renewalPrice', {
+                price: formatPrice(subscription.renewal_price_kopeks, i18n.language),
+                days: subscription.renewal_period_days ?? 30,
+              })}
+            </div>
+          ) : subscription.tariff_min_price_kopeks ? (
             <div className="mt-1 text-xs font-semibold text-accent-400">
               {t('dashboard.priceFrom', {
                 price: formatPrice(subscription.tariff_min_price_kopeks, i18n.language),
