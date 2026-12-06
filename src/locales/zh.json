@@ -387,6 +387,7 @@
     "dailyRenewalPrice": "每日价格：{{price}}",
     "purchaseOutcomeUnknown": "未收到响应，操作可能已完成。请恢复网络连接并在 VPN 客户端中刷新订阅，然后在个人中心检查订阅和余额，再决定是否重试。",
     "title": "订阅",
+    "comparisonTitle": "对比套餐",
     "currentPlan": "当前套餐",
     "status": "状态",
     "active": "有效",
@@ -1617,6 +1618,7 @@
       "apps": "应用",
       "wheel": "转盘",
       "tariffs": "套餐",
+      "tariffComparison": "套餐对比",
       "servers": "小队",
       "broadcasts": "群发",
       "emailTemplates": "邮件模板",
@@ -4164,6 +4166,29 @@
         "normal": "普通",
         "high": "高",
         "urgent": "紧急"
+      }
+    },
+    "tariffComparison": {
+      "title": "套餐对比",
+      "subtitle": "选择套餐时显示优点和缺点",
+      "enabled": "显示对比",
+      "enabledHint": "套餐选择页的对比表和机器人里的按钮",
+      "showAuto": "流量、设备、服务器和价格",
+      "showAutoHint": "这些行来自套餐本身并保持同步",
+      "addRow": "添加行",
+      "rowLabel": "行名称，例如“白名单”",
+      "otherLanguages": "其他语言的名称",
+      "inactive": "已隐藏",
+      "noTariffs": "至少需要两个套餐才能对比",
+      "saved": "对比已保存",
+      "saveError": "无法保存对比",
+      "textPlaceholder": "自定义文本",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "kinds": {
+        "yes": "+",
+        "no": "−",
+        "text": "文本"
       }
     },
     "tariffs": {
