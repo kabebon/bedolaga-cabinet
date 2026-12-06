@@ -183,6 +183,11 @@ export default function SubscriptionPurchase() {
               <p className="mb-5 text-sm text-dark-400">
                 {t('subscription.switchTariff.chooseHint')}
               </p>
+              <TariffComparisonTable
+                tariffIds={tariffs
+                  .filter((tariff) => tariff.id !== subscription.tariff_id && !tariff.is_purchased)
+                  .map((tariff) => tariff.id)}
+              />
               {tariffs.some(
                 (tariff) => tariff.id !== subscription.tariff_id && !tariff.is_purchased,
               ) ? (
@@ -365,20 +370,20 @@ export default function SubscriptionPurchase() {
 
           {!showTariffPurchase ? (
             <>
-            <TariffComparisonTable tariffIds={tariffs.map((tariff) => tariff.id)} />
-            <TariffPicker
-              tariffs={tariffs}
-              subscription={subscription}
-              purchaseOptions={purchaseOptions}
-              isTariffsMode={isTariffsMode}
-              isMultiTariff={isMultiTariff}
-              subscriptionId={subscriptionId}
-              onSelectTariff={(tariff) => {
-                setSelectedTariff(tariff);
-                setShowTariffPurchase(true);
-              }}
-              onSwitchTariff={(tariffId) => setSwitchTariffId(tariffId)}
-            />
+              <TariffComparisonTable tariffIds={tariffs.map((tariff) => tariff.id)} />
+              <TariffPicker
+                tariffs={tariffs}
+                subscription={subscription}
+                purchaseOptions={purchaseOptions}
+                isTariffsMode={isTariffsMode}
+                isMultiTariff={isMultiTariff}
+                subscriptionId={subscriptionId}
+                onSelectTariff={(tariff) => {
+                  setSelectedTariff(tariff);
+                  setShowTariffPurchase(true);
+                }}
+                onSwitchTariff={(tariffId) => setSwitchTariffId(tariffId)}
+              />
             </>
           ) : (
             selectedTariff && (
