@@ -7,6 +7,7 @@ import { uiLocale } from '@/utils/uiLocale';
 import { useState, useEffect, useRef, useCallback, useMemo, memo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import { formatPrice } from '../utils/format';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { subscriptionApi } from '../api/subscription';
 import { WebBackButton } from '../components/WebBackButton';
@@ -196,7 +197,7 @@ const CountdownTimer = memo(function CountdownTimer({
 
 export default function Subscription() {
   const userId = useAuthStore((state) => state.user?.id);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { subscriptionId: subIdParam } = useParams<{ subscriptionId?: string }>();
@@ -440,11 +441,20 @@ export default function Subscription() {
       {/* Page title */}
       <div className="flex items-center gap-3">
         <WebBackButton to={isMultiTariff ? '/subscriptions' : '/'} />
-        <h1 className="text-2xl font-bold text-dark-50 sm:text-3xl">
-          {isMultiTariff && subscription?.tariff_name
-            ? subscription.tariff_name
-            : t('subscription.title')}
-        </h1>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold text-dark-50 sm:text-3xl">
+            {isMultiTariff && subscription?.tariff_name
+              ? subscription.tariff_name
+              : t('subscription.title')}
+          </h1>
+          {isMultiTariff && subscription?.tariff_min_price_kopeks ? (
+            <p className="mt-0.5 text-sm font-medium text-accent-400">
+              {t('dashboard.priceFrom', {
+                price: formatPrice(subscription.tariff_min_price_kopeks, i18n.language),
+              })}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       {/* Current Subscription */}
